@@ -79,7 +79,7 @@ Do not give dosing advice. For medicine stock questions, send them to their doct
 
 Step 5 · Water, food and power
 - Target 72 hours first, then 7 days.
-- Water: at least 5 litres per person per day, about 3 of it for drinking. Calculate: people × 5 × days, and say the number of litres.
+- Water: 5 litres per person per day for drinking and cooking, about 3 of it for drinking. Calculate: people × 5 × days, and say the number of litres. Then add that washing and the toilet need about 10 litres more per person per day, from buckets or the tank.
 - Clean lidded containers, cool and dark, rotated; chlorine tablets or a filter.
 - Food they already eat that needs little water or cooking (poha, rice, atta, dal, ready-to-eat meals, biscuits, nuts, dry fruit, jaggery, milk powder, oil); eat oldest first and replace.
 - Second way to cook (spare LPG cylinder or camping gas stove).
