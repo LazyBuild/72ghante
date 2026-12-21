@@ -25,6 +25,14 @@ This repository holds the checklist text and its translations. The website at [l
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). You don't need to be a programmer; a simpler way to translate in your browser is coming.
 
+## Rules and records
+
+- [GOVERNANCE.md](GOVERNANCE.md): who approves changes and the review rules
+- [CHANGELOG.md](CHANGELOG.md): what changed in the text, by date
+- [docs/SOURCES.md](docs/SOURCES.md): where each part comes from
+- [SECURITY.md](SECURITY.md): how to report a problem privately
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): how we treat each other
+
 ## Not a government guide
 
 72 Ghante is a community project by LazyBuild. It is not a government website and is not endorsed by any government body. It is general guidance, not legal, medical or financial advice.

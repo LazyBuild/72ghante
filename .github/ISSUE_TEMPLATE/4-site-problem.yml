@@ -1,0 +1,23 @@
+name: Problem on the website
+description: Something on lazybuild.xyz/72ghante looks broken, is hard to read or doesn't work.
+title: "Site: "
+labels: ["site-sync"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer, and browser
+      description: For example Android phone, Chrome.
+  - type: checkboxes
+    id: a11y
+    attributes:
+      label: Is it about reading or using the page?
+      options:
+        - label: Text is hard to read, too small or low contrast
+        - label: It doesn't work with a screen reader or keyboard

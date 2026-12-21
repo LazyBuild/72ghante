@@ -1,1 +1,6 @@
-* @ajaysolleti
+# Every change needs a maintainer's review. See GOVERNANCE.md.
+*                      @ajaysolleti
+/content/              @ajaysolleti
+/content/en/agent.md   @ajaysolleti
+/scripts/              @ajaysolleti
+/.github/              @ajaysolleti
