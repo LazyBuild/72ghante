@@ -4,7 +4,9 @@
 
 Links to each page are being added. When you change a fact in the checklist, add the official link here in the same pull request.
 
-## Other countries' household guides
+## Household guides from other governments and cities
+
+These shaped the idea and the order of the list. India's own sources below come first for every fact.
 
 Canada (digital disruption checklist), Sweden, Finland, Norway, Denmark, Germany, Switzerland, France, Latvia, Poland, the European Union, the United Kingdom, the United States, Tokyo, Singapore and New Zealand.
 
@@ -13,6 +15,7 @@ Canada (digital disruption checklist), Sweden, Finland, Norway, Denmark, Germany
 | Part of the checklist | Source |
 | --- | --- |
 | Water, food, medicines, family plan | National Centre for Disease Control household checklist; district disaster kit guidance |
+| How much water | WHO Technical Note 9 for emergencies: 7.5 to 15 litres a person a day in all, of which 2.5 to 3 for drinking and food |
 | Emergency number 112 | Emergency Response Support System, Ministry of Home Affairs |
 | Money lost to online fraud, 1930 | National Cyber Crime Reporting Portal, Ministry of Home Affairs |
 | Paying without internet | UPI 123PAY, National Payments Corporation of India |
