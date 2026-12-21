@@ -4,6 +4,7 @@ What changed in the text people read, newest first. Changes to checks and repo f
 
 ## Unreleased
 
+- Copilot review instructions, and Dependabot updates merge automatically once the check passes.
 - Added pull request and issue templates, security policy, code of conduct, governance, and a list of sources.
 
 ## 2026-12-21
