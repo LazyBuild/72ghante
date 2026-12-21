@@ -1,0 +1,82 @@
+# After a change is merged into main here, open a pull request in the
+# private site repo (LazyBuild/lazybuild-web) with the new text.
+# It never merges anything: the site changes only when a maintainer
+# merges that pull request.
+#
+# Runs only on pushes to main (never on someone's pull request), so the
+# SITE_REPO_TOKEN secret is never exposed to outside contributors.
+name: Sync to site
+on:
+  push:
+    branches: [main]
+    paths: ['content/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sync-to-site
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      SITE_REPO: LazyBuild/lazybuild-web
+      SITE_DIR: public/72ghante/content
+    steps:
+      - name: Stop if the site key is not set up yet
+        id: key
+        env:
+          TOKEN: ${{ secrets.SITE_REPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::SITE_REPO_TOKEN is not set, so nothing was sent to the site."
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.key.outputs.ready == 'yes'
+        uses: actions/checkout@v4
+        with:
+          path: src
+
+      - if: steps.key.outputs.ready == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the text again before sending it
+        if: steps.key.outputs.ready == 'yes'
+        run: node src/scripts/check.mjs
+
+      - if: steps.key.outputs.ready == 'yes'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SITE_REPO }}
+          token: ${{ secrets.SITE_REPO_TOKEN }}
+          path: site
+
+      - name: Open a pull request in the site repo
+        if: steps.key.outputs.ready == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.SITE_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          short="${GITHUB_SHA::7}"
+          branch="content/72ghante-$short"
+          mkdir -p "site/$SITE_DIR"
+          rsync -a --delete src/content/ "site/$SITE_DIR/"
+          cd site
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then
+            echo "The site already has this text. Nothing to send."
+            exit 0
+          fi
+          git config user.name "72 Ghante sync"
+          git config user.email "72ghante-sync@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "$SITE_DIR"
+          git commit -m "72 Ghante: text update from LazyBuild/72ghante@$short"
+          git push origin "$branch"
+          gh pr create --repo "$SITE_REPO" --base main --head "$branch" \
+            --title "72 Ghante: text update ($short)" \
+            --body "Text changes merged in LazyBuild/72ghante at commit $short. Please review before merging; merging puts them on lazybuild.xyz/72ghante."
