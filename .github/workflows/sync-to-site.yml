@@ -36,7 +36,7 @@ jobs:
           fi
 
       - if: steps.key.outputs.ready == 'yes'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: src
 
@@ -50,7 +50,7 @@ jobs:
         run: node src/scripts/check.mjs
 
       - if: steps.key.outputs.ready == 'yes'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.SITE_REPO }}
           token: ${{ secrets.SITE_REPO_TOKEN }}
