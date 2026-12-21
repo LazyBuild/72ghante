@@ -4,6 +4,8 @@ What changed in the text people read, newest first. Changes to checks and repo f
 
 ## Unreleased
 
+- Each of the nine parts now has a plain heading that says what goes wrong, one line on what you get, and three first steps (`<part>.head`, `.goal`, `.first1` to `.first3`).
+
 - Copilot review instructions, and Dependabot updates merge automatically once the check passes.
 - Added pull request and issue templates, security policy, code of conduct, governance, and a list of sources.
 
