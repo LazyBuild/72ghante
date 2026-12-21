@@ -1,0 +1,38 @@
+name: Something in the checklist is wrong or unclear
+description: A fact is out of date, a step doesn't work, or a line is hard to follow.
+title: "Correction: "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you. Please don't put phone numbers, account numbers or other personal details in this issue, because it's public.
+  - type: input
+    id: key
+    attributes:
+      label: Which line?
+      description: The key from content/en/checklist.json (for example water.2), or copy the sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What it should say
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: For a fact, a link to the official page that says so. Write "wording only" if it's about how it reads.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you live?
+      description: Optional. It helps us see whether a line fits city, town and village homes.
+      options: [City, Town, Village, Outside India, Rather not say]

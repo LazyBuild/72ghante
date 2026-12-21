@@ -1,0 +1,33 @@
+name: I want to translate into a new language
+description: Start a translation, so two people don't do the same work.
+title: "New language: "
+labels: ["translation", "new-language"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Its name and, if you know it, its code (for example Telugu, te).
+    validations:
+      required: true
+  - type: dropdown
+    id: fluency
+    attributes:
+      label: How well do you speak it?
+      options: [It's my first language, I use it every day, I read and write it well]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything we should know
+      description: For example, which region's way of speaking you'll use, or a friend who can be the second reader.
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you start
+      options:
+        - label: I've read CONTRIBUTING.md
+          required: true
+        - label: I'm fine with my translation being shared under CC BY 4.0
+          required: true
