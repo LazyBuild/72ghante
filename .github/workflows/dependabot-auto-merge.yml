@@ -1,0 +1,18 @@
+# Merges Dependabot's updates to the actions in our workflows once the check passes,
+# so the repo stays on the latest versions. People's pull requests are never merged
+# automatically: a maintainer reviews every change to the text.
+name: Auto-merge Dependabot updates
+on: pull_request
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'LazyBuild/72ghante'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Turn on auto-merge
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

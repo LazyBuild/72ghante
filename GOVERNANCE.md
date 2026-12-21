@@ -18,6 +18,11 @@ Every file is owned by a maintainer in `.github/CODEOWNERS`, so GitHub asks a ma
 5. **Agent instructions get extra care.** They must never ask for a password, PIN, OTP or full card, Aadhaar or account number.
 6. **One pull request, one merge commit.** Pull requests are squashed, so each change on `main` has one commit that links back to its discussion.
 
+## Reviews by bots
+
+- **GitHub Copilot** reviews pull requests using `.github/copilot-instructions.md`. Its review is advice for the maintainer. It never counts as the approval a merge needs.
+- **Dependabot** checks every week for newer versions of the actions our workflows use. Its pull requests merge automatically once the check passes. No other pull request merges automatically.
+
 ## How a change reaches the website
 
 1. A pull request here is reviewed and merged.
