@@ -10,7 +10,7 @@ This repository holds the checklist text and its translations. The website at [l
 | --- | --- |
 | `content/en/checklist.json` | The checklist in English, one short line per key |
 | `content/en/agent.md` | Instructions you can paste into ChatGPT, Gemini, Claude or Grok so it walks you through the checklist |
-| `content/<language>/checklist.json` | The same lines in another language (Hindi is `hi`, Telugu is `te`, and so on) |
+| `content/<language>/checklist.json` | The same lines in another language (Hindi is `hi`, Hindi in Roman letters is `hi-Latn`, Telugu is `te`, and so on) |
 | `scripts/check.mjs` | Checks every translation before it can be merged |
 
 ## How a change reaches the website

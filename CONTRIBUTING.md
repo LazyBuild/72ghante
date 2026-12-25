@@ -8,7 +8,7 @@ If a line is wrong, unclear or doesn't fit how your family lives, open an issue 
 
 ## Translating
 
-1. Copy `content/en/checklist.json` to `content/<code>/checklist.json`, using the language code (for example `hi` Hindi, `te` Telugu, `ta` Tamil, `kn` Kannada, `bn` Bengali, `mr` Marathi, `gu` Gujarati, `ml` Malayalam, `pa` Punjabi, `or` Odia).
+1. Copy `content/en/checklist.json` to `content/<code>/checklist.json`, using the language code (for example `hi` Hindi, `hi-Latn` Hindi in Roman letters the way families write on WhatsApp, `te` Telugu, `ta` Tamil, `kn` Kannada, `bn` Bengali, `mr` Marathi, `gu` Gujarati, `ml` Malayalam, `pa` Punjabi, `or` Odia).
 2. Change only the text on the right of each line. Keep every key on the left exactly as it is.
 3. Leave a line as `""` if you haven't translated it yet. The English shows in its place.
 4. Write it the way you would say it to your own parents: plain, warm and short. Don't translate word for word.
